@@ -50,6 +50,7 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 | `0xCC `| FORWARD | to rover | `0x00` released, `0x01` pressed |
 | `0xCD `| BACK | to rover | `0x00` released, `0x01` pressed |
 | `0xCE `| Set speed target | to rover | set targeted speed. Should reset to zero when motors are stopped. |
+|| Speed target | to controller | Current target speed |
 
 |||||
 | `0xD0 `| - | - | - |
