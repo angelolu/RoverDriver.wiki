@@ -71,16 +71,16 @@ Format: `[KEY][STATE]`
 || `"0"` key up |
 
 # Motor Controller Status Content
-Format: `[STATUS][ERROR];[VIN_VOLTAGE];[CURRENT];[LAST_RESET]`
+Format: `[STATUS][ERROR_HALTING][VIN_VOLTAGE][CURRENT][FEEDBACK][LAST_RESET]`
 
 | Name| Message |
 | --- | --- |
 | [STATUS] | `0x00`: OK (should always be OK when on)|
 | | `0x01`: ERROR|
-| [ERROR] | two byte [error description](https://www.pololu.com/docs/0J73/7.7) |
-| [VIN_VOLTAGE] | Measurement of the voltage supplied to the Jrk’s VIN pin, in millivolts |
-| [CURRENT] | The Jrk’s measurement of the current running through the motor, in milliamps |
-| [LAST_RESET] | This is the cause of the Jrk’s last full microcontroller reset |
+| [ERROR_HALTING] | two byte, [error description](https://www.pololu.com/docs/0J73/7.7) |
+| [VIN_VOLTAGE] | two byte, measurement of the voltage supplied to the Jrk’s VIN pin, in millivolts |
+| [CURRENT] | two byte, measurement of the current running through the motor, in milliamps |
+| [LAST_RESET] | one byte,  cause of the Jrk’s last full microcontroller reset |
 ||0: Power up|
 ||1: Brown-out reset|
 ||2: Reset line (RST) pulled low by external source|
