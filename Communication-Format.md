@@ -45,16 +45,15 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 | `0xC0 `| STOP | to rover | Stop all motors. Enter 0x01 (under control) mode |
 | `0xC1 `| Enable motor control | to rover | Enter 0x02 (motors under control) mode |
 | `0xC2 `| Enable motor control | to rover | Enter 0x02 (motors under control) mode |
-| `0xCA `| Key input | to rover | See key input content below |
+| `0xCA `| Key input | to rover | See [key input content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#key-input-content) |
 | `0xCE `| Set speed target | to rover | Set targeted speed (`"1"` - `"10"`) |
 || Speed target | to controller | Current target speed.  Should reset to 1 when motors are stopped.|
-
 |||||
 | `0xD0 `| - | - | - |
-| `0xD1 `| Controller 1 (Right Front) Status | to controller | See controller status content below |
-| `0xD2 `| Controller 2 (Left Front) Status | to controller | See controller status content below |
-| `0xD3 `| Controller 3 (Right Back) Status | to controller | See controller status content below |
-| `0xD4 `| Controller 4 (Left Back) Status | to controller | See controller status content below |
+| `0xD1 `| Controller 1 (Right Front) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+| `0xD2 `| Controller 2 (Left Front) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+| `0xD3 `| Controller 3 (Right Back) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+| `0xD4 `| Controller 4 (Left Back) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
 
 # Key Input Content
 Format: `KEY;STATE`
