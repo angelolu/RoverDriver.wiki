@@ -45,12 +45,9 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 | `0xC0 `| STOP | to rover | Stop all motors. Enter 0x01 (under control) mode |
 | `0xC1 `| Enable motor control | to rover | Enter 0x02 (motors under control) mode |
 | `0xC2 `| Enable motor control | to rover | Enter 0x02 (motors under control) mode |
-| `0xCA `| LEFT | to rover | `0x00` released, `0x01` pressed |
-| `0xCB `| RIGHT | to rover | `0x00` released, `0x01` pressed |
-| `0xCC `| FORWARD | to rover | `0x00` released, `0x01` pressed |
-| `0xCD `| BACK | to rover | `0x00` released, `0x01` pressed |
-| `0xCE `| Set speed target | to rover | set targeted speed. Should reset to zero when motors are stopped. |
-|| Speed target | to controller | Current target speed |
+| `0xCA `| Key input | to rover | See key input content below |
+| `0xCE `| Set speed target | to rover | Set targeted speed (`"1"` - `"10"`) |
+|| Speed target | to controller | Current target speed.  Should reset to 1 when motors are stopped.|
 
 |||||
 | `0xD0 `| - | - | - |
@@ -58,6 +55,21 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 | `0xD2 `| Controller 2 (Left Front) Status | to controller | See controller status content below |
 | `0xD3 `| Controller 3 (Right Back) Status | to controller | See controller status content below |
 | `0xD4 `| Controller 4 (Left Back) Status | to controller | See controller status content below |
+
+# Key Input Content
+Format: `KEY;STATE`
+| Name| Message |
+| --- | --- |
+| KEY | one byte key identifier|
+|| `"1"` increase speed |
+|| `"2"` decrease speed |
+|| `"5"` forward |
+|| `"6"` reverse |
+|| `"7"` left |
+|| `"8"` right |
+| STATE | one byte key state |
+|| `"1"` key down |
+|| `"0"` key up |
 
 # Motor Controller Status Content
 Format: `STATUS;ERROR;VIN_VOLTAGE;CURRENT;LAST_RESET`
