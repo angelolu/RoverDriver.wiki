@@ -80,6 +80,8 @@ Format: `[STATUS][ERROR_HALTING][VIN_VOLTAGE][CURRENT][FEEDBACK][LAST_RESET]`
 | [ERROR_HALTING] | two byte, [error description](https://www.pololu.com/docs/0J73/7.7) |
 | [VIN_VOLTAGE] | two byte, measurement of the voltage supplied to the Jrk’s VIN pin, in millivolts |
 | [CURRENT] | two byte, measurement of the current running through the motor, in milliamps |
+| [TARGET] | two byte, speed Jrk has been commanded to maintain |
+| [FEEDBACK] | two byte, scaled feedback |
 | [LAST_RESET] | one byte,  cause of the Jrk’s last full microcontroller reset |
 ||0: Power up|
 ||1: Brown-out reset|
