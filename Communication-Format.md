@@ -56,31 +56,31 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 | `0xD4 `| Controller 4 (Left Back) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
 
 # Key Input Content
-Format: `KEY;STATE`
+Format: `[KEY][STATE]`
 | Name| Message |
 | --- | --- |
-| KEY | one byte key identifier|
+| [KEY] | one byte key identifier|
 || `"1"` increase speed |
 || `"2"` decrease speed |
 || `"5"` forward |
 || `"6"` reverse |
 || `"7"` left |
 || `"8"` right |
-| STATE | one byte key state |
+| [STATE] | one byte key state |
 || `"1"` key down |
 || `"0"` key up |
 
 # Motor Controller Status Content
-Format: `STATUS;ERROR;VIN_VOLTAGE;CURRENT;LAST_RESET`
+Format: `[STATUS][ERROR];[VIN_VOLTAGE];[CURRENT];[LAST_RESET]`
 
 | Name| Message |
 | --- | --- |
-| STATUS | `0x00`: OK (should always be OK when on)|
+| [STATUS] | `0x00`: OK (should always be OK when on)|
 | | `0x01`: ERROR|
-| ERROR | two byte [error description](https://www.pololu.com/docs/0J73/7.7) |
-| VIN_VOLTAGE | Measurement of the voltage supplied to the Jrk’s VIN pin, in millivolts |
-| CURRENT | The Jrk’s measurement of the current running through the motor, in milliamps |
-| LAST_RESET | This is the cause of the Jrk’s last full microcontroller reset |
+| [ERROR] | two byte [error description](https://www.pololu.com/docs/0J73/7.7) |
+| [VIN_VOLTAGE] | Measurement of the voltage supplied to the Jrk’s VIN pin, in millivolts |
+| [CURRENT] | The Jrk’s measurement of the current running through the motor, in milliamps |
+| [LAST_RESET] | This is the cause of the Jrk’s last full microcontroller reset |
 ||0: Power up|
 ||1: Brown-out reset|
 ||2: Reset line (RST) pulled low by external source|
