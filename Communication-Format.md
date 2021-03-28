@@ -50,11 +50,14 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 || Speed target | to controller | Current target speed.  Should reset to 1 when motors are stopped.|
 |||||
 | `0xD0 `| - | - | - |
-| `0xD1 `| Controller 1 (Right Front) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
-| `0xD2 `| Controller 2 (Left Front) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
-| `0xD3 `| Controller 3 (Right Back) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
-| `0xD4 `| Controller 4 (Left Back) Status | to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
-
+| `0xD1 `| Controller 1 (Front Right)| to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+||| to rover | any one byte, clears latched errors |
+| `0xD2 `| Controller 2 (Front Left)| to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+||| to rover | any one byte, clears latched errors |
+| `0xD3 `| Controller 3 (Rear Right)| to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+||| to rover | any one byte, clears latched errors |
+| `0xD4 `| Controller 4 (Rear Left)| to controller | See [controller status content below](https://github.com/angelolu/RoverDriver/wiki/Communication-Format#motor-controller-status-content) |
+||| to rover | any one byte, clears latched errors |
 # Key Input Content
 Format: `[KEY][STATE]`
 | Name| Message |
@@ -75,12 +78,13 @@ Format: `[STATUS][ERROR_HALTING][VIN_VOLTAGE][CURRENT][FEEDBACK][LAST_RESET]`
 
 | Name| Message |
 | --- | --- |
-| [STATUS] | `0x00`: OK (should always be OK when on)|
-| | `0x01`: ERROR|
+| [STATUS] | int8_t `1`: OK (should always be OK when on)|
+| | `-1`: ERROR|
 | [ERROR_HALTING] | two byte, [error description](https://www.pololu.com/docs/0J73/7.7) |
 | [VIN_VOLTAGE] | two byte, measurement of the voltage supplied to the Jrk’s VIN pin, in millivolts |
 | [CURRENT] | two byte, measurement of the current running through the motor, in milliamps |
-| [TARGET] | two byte, speed Jrk has been commanded to maintain |
+| [TARGET] | two byte, duty cycle Jrk has been commanded to maintain |
+| [DUTY_CYCLE] | two byte, duty cycle Jrk is sending |
 | [FEEDBACK] | two byte, scaled feedback |
 | [LAST_RESET] | one byte,  cause of the Jrk’s last full microcontroller reset |
 ||0: Power up|
