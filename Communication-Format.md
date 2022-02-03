@@ -2,6 +2,8 @@ All messages are transmitted over the RX or TX characteristic.
 
 # Message Format
 
+Please note that some messages may only have a HEADER and no content. This is the case for simple commands (ex. STOP).
+
 ## To RoverDriver Web from Rover
 
 `1 byte - HEADER`: Determines the "subject" of the message
