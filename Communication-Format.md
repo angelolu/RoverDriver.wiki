@@ -40,9 +40,9 @@ Where `~` is the NOT operation (aka. unary complement/bit inversion).
 | `0xA2 `| Voltage | to controller | in volts |
 | `0xA3 `| On Time | to controller | Time since last reset in sec. |
 |||||
-| `0xB1 `| Accelerometer | to controller | `X;Y;Z` in m/s^2 |
-| `0xB2 `| Gyroscope | to controller | `X;Y;Z` in deg/s |
-| `0xB3 `| Magnetometer | to controller | `X;Y;Z` in G (gauss) |
+| `0xB1 `| Accelerometer | to controller | `XYZ`, where X, Y and Z are 4 byte floats, in m/s^2 |
+| `0xB2 `| Gyroscope | to controller | `XYZ`, where X, Y and Z are 4 byte floats, in deg/s |
+| `0xB3 `| Magnetometer | to controller | `XYZ`, where X, Y and Z are 4 byte floats, in G (gauss) |
 |||||
 | `0xC0 `| STOP | to rover | Stop all motors. Enter 0x01 (under control) mode |
 | `0xC1 `| Enable motor control | to rover | Enter 0x02 (motors under control) mode |
