@@ -32,7 +32,7 @@ xsum = ~xsum;
 Where `~` is the NOT operation (aka. unary complement/bit inversion).
 
 # Defined Headers
-| Byte | Name | Direction | Message |
+| HEADER | Name | Direction | CONTENT |
 | --- | --- | :---: | --- |
 | `0xA1 `| Operating mode | to controller | `0x00`: idle |
 |||| `0x01`: under control |
